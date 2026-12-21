@@ -24,13 +24,13 @@ const LoginPage = () => {
   // Default states when the component mounts:
   useEffect(() => {
     setErrorMessage("");
-  }, []);
+  }, [setErrorMessage]);
 
   useEffect(() => {
     if (activeUser) {
       navigate("/calendars");
     }
-  }, [activeUser]);
+  }, [activeUser, navigate]);
 
   // Handle user login by sending a request to the server:
   const loginUser = async (e) => {

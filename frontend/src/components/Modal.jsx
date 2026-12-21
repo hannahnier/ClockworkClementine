@@ -22,7 +22,7 @@ const Modal = () => {
     if (!currentCalendar && displayCalendars.length > 0) {
       setCurrentCalendar(displayCalendars[0]);
     }
-  }, [displayCalendars]);
+  }, [currentCalendar, displayCalendars, setCurrentCalendar]);
 
   // Map through calendars and update events for the edited calendar:
   const updateCalendarEvents = (data) => {

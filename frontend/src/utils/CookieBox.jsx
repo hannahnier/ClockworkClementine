@@ -11,7 +11,7 @@ const CookieBox = () => {
     if (!consent) {
       setShowCookieBox(true);
     }
-  }, []);
+  }, [setShowCookieBox]);
 
   // Store the user's consent in localStorage:
   const handleAccept = () => {

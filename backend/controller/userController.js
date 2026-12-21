@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import { User } from "../models/userModel.js";
 import { jwtSign } from "../utils/jwt.js";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 const { NODE_ENV } = process.env;
 
 /////////////////////// Ping to Server: ///////////////////////

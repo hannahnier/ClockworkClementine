@@ -4,7 +4,7 @@ import { useCalContext } from "../utils/ContextProvider";
 
 const LandingPage = () => {
   // Get states from context:
-  const { activeUser, firstVisit, setFirstVisit, showCookieBox, baseUrl } =
+  const { activeUser, firstVisit, setFirstVisit, showCookieBox } =
     useCalContext();
   const navigate = useNavigate();
 
@@ -12,7 +12,7 @@ const LandingPage = () => {
   useEffect(() => {
     const timer = setTimeout(() => setFirstVisit(true), 100);
     return () => clearTimeout(timer);
-  }, []);
+  }, [setFirstVisit]);
 
   return (
     <div className="landingContainer">

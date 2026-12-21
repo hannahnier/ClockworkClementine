@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 const { ACCESS_TOKEN_SECRET } = process.env;
 
 //  Create an accessToken:
