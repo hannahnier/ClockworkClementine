@@ -5,8 +5,7 @@ import { app } from "./server.js";
 import dotenv from "dotenv";
 
 // Use environment variables from .env.test instead of .env
-dotenv.config({ path: "./.env.test" });
-console.log(process.env.ACCESS_TOKEN_SECRET);
+dotenv.config({ path: "./.env.test", quiet: true });
 
 let mongo;
 
@@ -14,10 +13,7 @@ let mongo;
 beforeAll(async () => {
   mongo = await MongoMemoryServer.create();
   const mongoUri = mongo.getUri();
-  await mongoose.connect(mongoUri, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  });
+  await mongoose.connect(mongoUri);
 });
 
 // Clear DB before every single test:
@@ -30,9 +26,9 @@ beforeEach(async () => {
 
 // Stop connection to DB after last test:
 afterAll(async () => {
+  await mongoose.disconnect();
   await mongo.stop();
-  await mongoose.connection.close();
-});
+}, 30000);
 
 describe("test registration of new user", () => {
   it("create user and create accessToken", async () => {

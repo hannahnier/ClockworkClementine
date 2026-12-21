@@ -10,7 +10,7 @@ import { calendarRouter } from "./router/calendarRouter.js";
 import { eventRouter } from "./router/eventRouter.js";
 
 // Load environment variables:
-dotenv.config();
+dotenv.config({ quiet: true });
 const { DB_CONNECTION_STRING, PORT, NODE_ENV } = process.env;
 const port = PORT || 3000;
 

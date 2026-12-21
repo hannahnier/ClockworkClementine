@@ -42,7 +42,7 @@ const MyCalendar = () => {
       }))
     );
     setEvents(nestedEvents);
-  }, [displayCalendars]);
+  }, [displayCalendars, setEvents]);
 
   // Get the color of the event:
   const getEventColor = (event) => {

@@ -4,7 +4,7 @@ import { Event } from "../models/eventModel.js";
 import { jwtVerify } from "../utils/jwt.js";
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 /////////////////////// Check & verify accessToken ///////////////////////
 

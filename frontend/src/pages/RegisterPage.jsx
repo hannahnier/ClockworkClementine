@@ -25,13 +25,13 @@ const RegisterPage = () => {
   // Default states when the component mounts:
   useEffect(() => {
     setErrorMessage("");
-  }, []);
+  }, [setErrorMessage]);
 
   useEffect(() => {
     if (activeUser) {
       navigate("/calendars");
     }
-  }, [activeUser]);
+  }, [activeUser, navigate]);
 
   // Handle user registration by sending a request to the server:
   const registerUser = async (e) => {

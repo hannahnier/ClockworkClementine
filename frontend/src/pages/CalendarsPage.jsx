@@ -27,7 +27,7 @@ const CalendarsPage = () => {
       setActiveUser(data.user || {});
     };
     fetchCalendars();
-  }, [displayCalendars, currentCalendar, events]);
+  }, [baseUrl, currentCalendar, displayCalendars, events, setActiveUser, setCalendars]);
 
   return (
     <div>
